@@ -72,3 +72,12 @@ test('text is kept exactly', () => {
   createQueue({ storage, now: () => 1 }).add(words);
   assert.equal(createQueue({ storage, now: () => 2 }).pending()[0].text, words);
 });
+
+test('two tabs on the same storage do not wipe each other', () => {
+  const storage = memStorage();
+  const tabA = createQueue({ storage, now: () => 1 });
+  const tabB = createQueue({ storage, now: () => 2 });
+  tabA.add('X');
+  tabB.add('Y');
+  assert.deepEqual(createQueue({ storage, now: () => 3 }).pending().map(e => e.text).sort(), ['X', 'Y']);
+});

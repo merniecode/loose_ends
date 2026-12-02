@@ -7,7 +7,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 export function fallback(text) {
-  return { type: 'Task', priority: 'Medium', title: text.slice(0, 80), due: null, matchId: null };
+  const firstLine = text.split('\n').map(l => l.trim()).find(Boolean) || '';
+  return { type: 'Task', priority: 'Medium', title: Array.from(firstLine).slice(0, 80).join(''), due: null, matchId: null };
 }
 
 export function buildPrompt(text, openItems, today) {

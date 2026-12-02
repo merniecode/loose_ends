@@ -5,23 +5,30 @@
 const KEY = 'loose-ends-queue';
 
 export function createQueue({ storage, now = () => Date.now(), undoMs = 5000 }) {
-  let entries = load();
+  // Every operation re-reads storage before changing it, so two open tabs
+  // never overwrite each other's captures. `memory` is used only when
+  // storage is unavailable.
+  let memory = [];
+  let entries = [];
 
   function load() {
     try {
       const raw = storage.getItem(KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch { return []; }
+      entries = Array.isArray(parsed) ? parsed : [];
+    } catch { entries = memory; }
+    return entries;
   }
   function save() {
+    memory = entries;
     try { storage.setItem(KEY, JSON.stringify(entries)); } catch { /* keep in memory */ }
   }
-  const find = id => entries.find(e => e.localId === id);
+  const find = id => load().find(e => e.localId === id);
 
   return {
     add(text) {
       const t = now();
+      load();
       const entry = { localId: `local-${t}-${Math.random().toString(36).slice(2, 8)}`, text, createdAt: t, holdUntil: t + undoMs, status: 'pending' };
       entries.push(entry);
       save();
@@ -39,10 +46,10 @@ export function createQueue({ storage, now = () => Date.now(), undoMs = 5000 }) 
       return true;
     },
     ready(at = now()) {
-      return entries.filter(e => at >= e.holdUntil).map(e => ({ ...e }));
+      return load().filter(e => at >= e.holdUntil).map(e => ({ ...e }));
     },
     markSynced(localId) {
-      entries = entries.filter(e => e.localId !== localId);
+      entries = load().filter(e => e.localId !== localId);
       save();
     },
     markFailed(localId) {
@@ -50,7 +57,7 @@ export function createQueue({ storage, now = () => Date.now(), undoMs = 5000 }) 
       if (e) { e.status = 'failed'; save(); }
     },
     pending() {
-      return entries.map(e => ({ ...e }));
+      return load().map(e => ({ ...e }));
     },
   };
 }

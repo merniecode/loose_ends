@@ -98,3 +98,10 @@ test('searchAnswers matches team answers, Answered only', () => {
   ];
   assert.deepEqual(searchAnswers(items, 'vendor').map(i => i.id), ['a']);
 });
+
+test('missing Last mentioned falls back to Created time, else never fades', () => {
+  assert.equal(fadeDate(task({ lastMentioned: null, createdTime: '2026-12-01T10:00:00.000Z' })), '2026-12-08');
+  assert.equal(fadeDate(task({ lastMentioned: null })), null);
+  assert.doesNotThrow(() => applyFading([task({ lastMentioned: null })], '2027-06-01'));
+  assert.deepEqual(applyFading([task({ lastMentioned: null })], '2027-06-01'), []);
+});

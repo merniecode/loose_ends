@@ -122,8 +122,8 @@ and Created by properties, as an audit trail.
 
 The page declares only these Notion connector tools: search, fetch, query,
 create pages, update page. No delete tools and no structure-changing tools.
-The app finds its database by searching for the "Loose Ends" page, then
-remembers it on that device. Queries use Notion's "rows" mode, which avoids
+The app finds its database by searching for the "Loose Ends items"
+database (inside the "Loose Ends" page), then remembers it on that device. Queries use Notion's "rows" mode, which avoids
 the plan-limited SQL mode.
 
 ### Moving workspaces

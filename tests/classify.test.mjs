@@ -49,3 +49,9 @@ test('parseAgendaReply keeps known ids with strings only', () => {
   assert.deepEqual(parseAgendaReply({ p1: 'yes or no', zzz: 'x', p2: 7 }, ids), { p1: 'yes or no' });
   for (const raw of [null, 'junk', [1, 2]]) assert.deepEqual(parseAgendaReply(raw, ids), {});
 });
+
+test('fallback title never splits an emoji and skips leading blank lines', () => {
+  const title = fallback('a'.repeat(79) + '🎉 more').title;
+  assert.equal(title, 'a'.repeat(79) + '🎉');
+  assert.equal(fallback('\n\n  chase invoice\nmore').title, 'chase invoice');
+});

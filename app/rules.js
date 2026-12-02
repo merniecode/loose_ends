@@ -15,9 +15,11 @@ export function addDays(date, days) {
 
 export function fadeDate(item) {
   if (item.type === 'Discuss') return null;
+  const from = item.lastMentioned || (item.createdTime || '').slice(0, 10);
+  if (!from) return null;
   const start = START_DAYS[item.priority] ?? START_DAYS.Medium;
   const days = Math.min(start * Math.max(1, item.mentions || 1), MAX_FADE_DAYS);
-  return addDays(item.lastMentioned, days);
+  return addDays(from, days);
 }
 
 export function shouldFade(item, today) {
