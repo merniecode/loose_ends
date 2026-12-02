@@ -1,6 +1,6 @@
 # Loose Ends: design
 
-Date: 2026-12-02 · Status: draft, waiting for Mernie's approval
+Date: 2026-12-02 · Status: approved by Mernie 2026-12-02 (with review comments folded in)
 
 ## Why
 
@@ -32,8 +32,12 @@ see where things stand and walk into team meetings with a ready agenda.
 ## Anti-goals (would make it a failure even if it "works")
 
 - Capture that makes Mernie wait or answer questions before moving on.
-- Playful or busy visuals.
+- Playful or busy visuals. (It should still be visually interesting and a
+  little intriguing: calm, with character. The exact look is picked from a
+  page of options before the screens are built.)
 - The app deleting anything in Notion or changing Notion structure on its own.
+  Claude, working in chat, does build and restructure Notion as needed:
+  propose the change, get Mernie's OK, make it, log it in the Change Log.
 - Passwords or keys stored in the page or the repository.
 
 ## Approaches considered
@@ -80,8 +84,14 @@ A new top-level page **Loose Ends** holding two databases.
 | Status | Select | To do, Done, Fading (Task); Open, Answered (Discuss) |
 | Due | Date | Only when Mernie's words give a time |
 | Team answer | Text | Filled when a Discuss item is closed |
+| Created time | Created time | Filled by Notion automatically |
+| Created by | Created by | Filled by Notion automatically |
 
-**Change Log**: Date, Change, Reason, Approved by.
+**Change Log**: Change (title), Date, Reason, Approved by, Created time,
+Created by.
+
+**Standing rule:** every Notion database Claude creates gets Created time
+and Created by properties, as an audit trail.
 
 ### Capture flow
 
